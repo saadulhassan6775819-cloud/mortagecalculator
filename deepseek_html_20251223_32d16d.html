@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- SEO Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Mortgage Calculator with advanced features - Calculate payments, amortization, compare rates, save history, and analyze mortgage scenarios. Free financial planning tool.">
+    <meta name="keywords" content="mortgage calculator, home loan calculator, mortgage payment, amortization schedule, interest calculator, refinance calculator, mortgage rates, home affordability, down payment calculator, property tax calculator, PMI calculator, mortgage history, financial planning">
+    <meta name="author" content="Professional Mortgage Calculator">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta property="og:title" content="Ultimate Mortgage Calculator | Professional Financial Tool">
+    <meta property="og:description" content="Advanced mortgage calculator with amortization schedules, payment comparisons, history tracking, and financial analysis tools.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mortgage-calculator.example.com">
+    <meta property="og:image" content="https://mortgage-calculator.example.com/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ultimate Mortgage Calculator">
+    <meta name="twitter:description" content="Professional mortgage calculator with all features - free financial planning tool">
+    
+    <title>Ultimate Mortgage Calculator | Professional Home Loan & Payment Calculator</title>
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    
+    <style>
+        /* ===== CSS Variables & Reset ===== */
+        :root {
+            /* Color Palette */
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary-color: #1e293b;
+            --accent-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #06b6d4;
+            
+            /* Neutral Colors */
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-tertiary: #94a3b8;
+            --border-color: #e2e8f0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 2rem;
+            --font-size-4xl: 2.5rem;
+            
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-full: 9999px;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 var(--shadow-color);
+            --shadow-md: 0 4px 6px -1px var(--shadow-color);
+            --shadow-lg: 0 10px 15px -3px var(--shadow-color);
+            --shadow-xl: 0 20px 25px -5px var(--shadow-color);
+            
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Z-index layers */
+            --z-dropdown: 1000;
+            --z-sticky: 1020;
+            --z-fixed: 1030;
+            --z-modal-backdrop: 1040;
+            --z-modal: 1050;
+            --z-popover: 1060;
+            --z-tooltip: 1070;
+        }
+        
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --background-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --border-color: #334155;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color var(--transition-normal),
+                        color var(--transition-normal);
+            overflow-x: hidden;
+        }
+        
+        /* ===== Typography ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-secondary);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+        }
+        
+        h1 { font-size: var(--font-size-4xl); }
+        h2 { font-size: var(--font-size-3xl); }
+        h3 { font-size: var(--font-size-2xl); }
+        h4 { font-size: var(--font-size-xl); }
+        h5 { font-size: var(--font-size-lg); }
+        h6 { font-size: var(--font-size-base); }
+        
+        p {
+            margin-bottom: var(--space-md);
+        }
+        
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        
+        a:hover {
+            color: var(--primary-dark);
+        }
+        
+        /* ===== Layout & Container ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-xl);
+        }
+        
+        .grid {
+            display: grid;
+            gap: var(--space-xl);
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        @media (max-width: 1024px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ===== Cards & Components ===== */
+        .card {
+            background-color: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-lg);
+            transition: transform var(--transition-normal),
+                        box-shadow var(--transition-normal);
+            border: 1px solid var(--border-color);
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: var(--font-size-xl);
+            color: var(--text-primary);
+        }
+        
+        .card-title i {
+            color: var(--primary-color);
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+        
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: 0.625rem 1.25rem;
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            padding: 0;
+            border-radius: var(--radius-full);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        /* ===== Forms & Inputs ===== */
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .form-help {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .form-text {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-top: var(--space-xs);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: var(--font-size-base);
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            transition: border-color var(--transition-fast);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .input-with-suffix {
+            position: relative;
+        }
+        
+        .input-suffix {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+            pointer-events: none;
+        }
+        
+        .range-input {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        
+        .range-input input[type="range"] {
+            flex: 1;
+            height: 0.375rem;
+            -webkit-appearance: none;
+            background-color: var(--border-color);
+            border-radius: var(--radius-full);
+            outline: none;
+        }
+        
+        .range-input input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: var(--primary-color);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+        }
+        
+        .range-value {
+            min-width: 5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        /* ===== Tabs ===== */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: var(--space-lg);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .tab {
+            padding: var(--space-md) var(--space-lg);
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            transition: color var(--transition-fast);
+        }
+        
+        .tab:hover {
+            color: var(--text-primary);
+        }
+        
+        .tab.active {
+            color: var(--primary-color);
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* ===== Tables ===== */
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table th {
+            background-color: var(--background-color);
+            padding: var(--space-md);
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .table td {
+            padding: var(--space-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .table tr:hover {
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .table-striped tbody tr:nth-child(odd) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        [data-theme="dark"] .table-striped tbody tr:nth-child(odd) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        
+        /* ===== Charts ===== */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: var(--space-lg);
+        }
+        
+        /* ===== Stats & Metrics ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .stat-card {
+            background-color: var(--surface-color);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        /* ===== Progress Bars ===== */
+        .progress-bar {
+            height: 0.5rem;
+            background-color: var(--border-color);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin: var(--space-md) 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: var(--radius-full);
+            transition: width var(--transition-slow);
+        }
+        
+        /* ===== Tooltips ===== */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            position: absolute;
+            z-index: var(--z-tooltip);
+            width: 250px;
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+            text-align: center;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* ===== Modals ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: var(--z-modal-backdrop);
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-md);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.3s ease;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: var(--font-size-xl);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color var(--transition-fast);
+        }
+        
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+        
+        /* ===== Notifications ===== */
+        .notification {
+            position: fixed;
+            bottom: var(--space-xl);
+            right: var(--space-xl);
+            padding: var(--space-lg);
+            background-color: var(--surface-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-xl);
+            border-left: 4px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            z-index: var(--z-modal);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: transform var(--transition-normal),
+                        opacity var(--transition-normal);
+        }
+        
+        .notification.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .notification.success {
+            border-left-color: var(--accent-color);
+        }
+        
+        .notification.error {
+            border-left-color: var(--danger-color);
+        }
+        
+        .notification.warning {
+            border-left-color: var(--warning-color);
+        }
+        
+        /* ===== Header ===== */
+        .header {
+            background-color: var(--surface-color);
+            padding: var(--space-lg) var(--space-xl);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: var(--z-sticky);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: var(--font-size-2xl);
+        }
+        
+        .logo-text h1 {
+            font-size: var(--font-size-xl);
+            margin: 0;
+        }
+        
+        .logo-text p {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+        
+        /* ===== Footer ===== */
+        .footer {
+            background-color: var(--surface-color);
+            padding: var(--space-xl);
+            margin-top: var(--space-2xl);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .footer-copyright {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+        
+        /* ===== Animations ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* ===== Utility Classes ===== */
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .text-primary { color: var(--primary-color); }
+        .text-success { color: var(--accent-color); }
+        .text-danger { color: var(--danger-color); }
+        .text-warning { color: var(--warning-color); }
+        .text-muted { color: var(--text-secondary); }
+        
+        .mb-0 { margin-bottom: 0; }
+        .mb-1 { margin-bottom: var(--space-xs); }
+        .mb-2 { margin-bottom: var(--space-sm); }
+        .mb-3 { margin-bottom: var(--space-md); }
+        .mb-4 { margin-bottom: var(--space-lg); }
+        .mb-5 { margin-bottom: var(--space-xl); }
+        
+        .mt-0 { margin-top: 0; }
+        .mt-1 { margin-top: var(--space-xs); }
+        .mt-2 { margin-top: var(--space-sm); }
+        .mt-3 { margin-top: var(--space-md); }
+        .mt-4 { margin-top: var(--space-lg); }
+        .mt-5 { margin-top: var(--space-xl); }
+        
+        .d-flex { display: flex; }
+        .d-none { display: none; }
+        .align-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-1 { gap: var(--space-xs); }
+        .gap-2 { gap: var(--space-sm); }
+        .gap-3 { gap: var(--space-md); }
+        .gap-4 { gap: var(--space-lg); }
+        .gap-5 { gap: var(--space-xl); }
+        
+        /* ===== Responsive Design ===== */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-md);
+            }
+            
+            .card {
+                padding: var(--space-lg);
+            }
+            
+            .header {
+                padding: var(--space-md);
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: var(--space-md);
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: var(--space-lg);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+            
+            .card-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .range-input {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        /* ===== Print Styles ===== */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #000;
+            }
+            
+            .btn, .tabs, .modal, .notification {
+                display: none !important;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+        }
+        
+        /* ===== Custom Scrollbar ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--background-color);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: var(--radius-full);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-calculator logo-icon"></i>
+            <div class="logo-text">
+                <h1>Ultimate Mortgage Calculator</h1>
+                <p>Professional Financial Planning Tool</p>
+            </div>
+        </div>
+        
+        <div class="header-controls">
+            <button class="btn btn-icon btn-outline" id="themeToggle" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn btn-icon btn-outline" id="printBtn" title="Print Report">
+                <i class="fas fa-print"></i>
+            </button>
+            <button class="btn btn-icon btn-outline" id="helpBtn" title="Help & Guide">
+                <i class="fas fa-question-circle"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Quick Stats Bar -->
+        <div class="card mb-5">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="currentRateDisplay">6.196%</div>
+                    <div class="stat-label">Current Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avg30yrDisplay">6.05%</div>
+                    <div class="stat-label">30-Year Average</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avg15yrDisplay">5.32%</div>
+                    <div class="stat-label">15-Year Average</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="marketTrend">↓ 0.12%</div>
+                    <div class="stat-label">Weekly Trend</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Calculator Grid -->
+        <div class="grid grid-2">
+            <!-- Input Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-calculator"></i>
+                        Mortgage Details
+                    </h2>
+                    <div class="card-actions">
+                        <button class="btn btn-outline" id="resetBtn">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button class="btn btn-outline" id="exampleBtn">
+                            <i class="fas fa-magic"></i> Example
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        Home Price
+                        <span class="tooltip">
+                            <i class="fas fa-info-circle text-muted"></i>
+                            <span class="tooltip-text">The total purchase price of the property including any closing costs you choose to finance</span>
+                        </span>
+                    </label>
+                    <div class="input-with-suffix">
+                        <input type="number" id="homePrice" class="form-control" value="400000" min="10000" step="1000">
+                        <span class="input-suffix">$</span>
+                    </div>
+                    <div class="range-input mt-2">
+                        <input type="range" id="homePriceRange" min="50000" max="2000000" value="400000" step="10000">
+                        <span class="range-value" id="homePriceValue">$400,000</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-2 gap-3">
+                    <div class="form-group">
+                        <label class="form-label">
+                            Down Payment
+                            <span class="tooltip">
+                                <i class="fas fa-info-circle text-muted"></i>
+                                <span class="tooltip-text">Initial payment amount. 20% or more avoids PMI (Private Mortgage Insurance)</span>
+                            </span>
+                        </label>
+                        <div class="input-with-suffix">
+                            <input type="number" id="downPayment" class="form-control" value="80000" min="0" step="1000">
+                            <span class="input-suffix">$</span>
+                        </div>
+                        <div class="range-input mt-2">
+                            <input type="range" id="downPaymentRange" min="0" max="800000" value="80000" step="5000">
+                            <span class="range-value" id="downPaymentValue">$80,000 (20%)</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Loan Term</label>
+                        <select id="loanTerm" class="form-control">
+                            <option value="10">10 Years (Lowest Interest)</option>
+                            <option value="15">15 Years (Best Balance)</option>
+                            <option value="20">20 Years</option>
+                            <option value="30" selected>30 Years (Lowest Payment)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-2 gap-3">
+                    <div class="form-group">
+                        <label class="form-label">Interest Rate (APR)</label>
+                        <div class="input-with-suffix">
+                            <input type="number" id="interestRate" class="form-control" value="6.196" min="0.1" max="20" step="0.001">
+                            <span class="input-suffix">%</span>
+                        </div>
+                        <div class="range-input mt-2">
+                            <input type="range" id="interestRateRange" min="0.1" max="15" value="6.196" step="0.1">
+                            <span class="range-value" id="interestRateValue">6.196%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Start Date</label>
+                        <input type="month" id="startDate" class="form-control" value="2025-12">
+                    </div>
+                </div>
+
+                <!-- Advanced Options Toggle -->
+                <div class="form-group">
+                    <button class="btn btn-outline btn-block" id="toggleAdvanced">
+                        <i class="fas fa-sliders-h"></i>
+                        Advanced Options
+                    </button>
+                </div>
+
+                <!-- Advanced Options (Hidden by default) -->
+                <div id="advancedOptions" class="d-none">
+                    <div class="grid grid-2 gap-3">
+                        <div class="form-group">
+                            <label class="form-label">Property Tax (Annual)</label>
+                            <div class="input-with-suffix">
+                                <input type="number" id="propertyTax" class="form-control" value="4800" min="0" step="100">
+                                <span class="input-suffix">$</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Home Insurance (Annual)</label>
+                            <div class="input-with-suffix">
+                                <input type="number" id="homeInsurance" class="form-control" value="1500" min="0" step="100">
+                                <span class="input-suffix">$</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2 gap-3">
+                        <div class="form-group">
+                            <label class="form-label">PMI (Monthly)</label>
+                            <div class="input-with-suffix">
+                                <input type="number" id="pmi" class="form-control" value="0" min="0" step="10">
+                                <span class="input-suffix">$</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">HOA Fees (Monthly)</label>
+                            <div class="input-with-suffix">
+                                <input type="number" id="hoa" class="form-control" value="0" min="0" step="10">
+                                <span class="input-suffix">$</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Additional Monthly Costs</label>
+                        <div class="input-with-suffix">
+                            <input type="number" id="otherCosts" class="form-control" value="0" min="0" step="50">
+                            <span class="input-suffix">$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button class="btn btn-primary btn-block" id="calculateBtn">
+                        <i class="fas fa-calculator"></i>
+                        Calculate Mortgage
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-pie"></i>
+                        Payment Summary
+                    </h2>
+                    <div class="card-actions">
+                        <button class="btn btn-outline" id="saveScenarioBtn">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                        <button class="btn btn-outline" id="shareBtn">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Monthly Payment Display -->
+                <div class="card mb-4" style="background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white;">
+                    <div class="text-center p-4">
+                        <div class="text-muted" style="color: rgba(255,255,255,0.9);">Total Monthly Payment</div>
+                        <div class="stat-value mb-2" style="font-size: 3rem; color: white;" id="monthlyPayment">$1,959</div>
+                        <div style="color: rgba(255,255,255,0.9);">
+                            Total over loan term: <span id="totalPayment">$705,265</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breakdown Chart -->
+                <div class="chart-container">
+                    <canvas id="paymentChart"></canvas>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-2 gap-2">
+                    <div class="stat-card">
+                        <div class="stat-value" id="principalInterest">$1,959</div>
+                        <div class="stat-label">Principal & Interest</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="propertyTaxMonthly">$400</div>
+                        <div class="stat-label">Property Tax</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="homeInsuranceMonthly">$125</div>
+                        <div class="stat-label">Home Insurance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="otherMonthly">$0</div>
+                        <div class="stat-label">Other Costs</div>
+                    </div>
+                </div>
+
+                <!-- Equity Progress -->
+                <div class="form-group mt-4">
+                    <label class="form-label">Equity Build-Up Over Time</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="equityProgress" style="width: 20%"></div>
+                    </div>
+                    <div class="d-flex justify-between text-sm text-muted">
+                        <span>Year 0</span>
+                        <span>Year 15: 50%</span>
+                        <span>Year 30: 100%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Tabs -->
+        <div class="card full-width mt-5">
+            <div class="tabs">
+                <button class="tab active" data-tab="amortization">
+                    <i class="fas fa-calendar-alt"></i> Amortization Schedule
+                </button>
+                <button class="tab" data-tab="extraPayments">
+                    <i class="fas fa-rocket"></i> Extra Payments
+                </button>
+                <button class="tab" data-tab="refinance">
+                    <i class="fas fa-exchange-alt"></i> Refinance Analysis
+                </button>
+                <button class="tab" data-tab="comparison">
+                    <i class="fas fa-balance-scale"></i> Compare Loans
+                </button>
+                <button class="tab" data-tab="history">
+                    <i class="fas fa-history"></i> Calculation History
+                </button>
+                <button class="tab" data-tab="affordability">
+                    <i class="fas fa-home"></i> Affordability Calculator
+                </button>
+            </div>
+
+            <!-- Amortization Schedule Tab -->
+            <div class="tab-content active" id="amortization-content">
+                <div class="chart-container">
+                    <canvas id="amortizationChart"></canvas>
+                </div>
+                
+                <div class="tabs mt-4">
+                    <button class="tab active" data-subtab="annual">Annual Schedule</button>
+                    <button class="tab" data-subtab="monthly">Monthly Schedule</button>
+                    <button class="tab" data-subtab="summary">Year-by-Year Summary</button>
+                </div>
+                
+                <div class="tab-content active" id="annual-schedule">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Total Payment</th>
+                                    <th>Principal Paid</th>
+                                    <th>Interest Paid</th>
+                                    <th>Remaining Balance</th>
+                                    <th>Equity %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="annualTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra Payments Tab -->
+            <div class="tab-content" id="extraPayments-content">
+                <div class="grid grid-2 gap-4">
+                    <div class="card">
+                        <h4 class="card-title">
+                            <i class="fas fa-bolt"></i>
+                            Extra Payment Options
+                        </h4>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Extra Payment Amount</label>
+                            <div class="input-with-suffix">
+                                <input type="number" id="extraPaymentAmount" class="form-control" value="100" min="0" step="10">
+                                <span class="input-suffix">$</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Payment Frequency</label>
+                            <select id="extraPaymentFrequency" class="form-control">
+                                <option value="monthly">Monthly</option>
+                                <option value="yearly">Yearly</option>
+                                <option value="onetime">One-Time</option>
+                                <option value="biweekly">Bi-weekly</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid grid-2 gap-3">
+                            <div class="form-group">
+                                <label class="form-label">Start After (Years)</label>
+                                <input type="number" id="extraStartYear" class="form-control" value="1" min="0" max="30">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Duration (Years)</label>
+                                <input type="number" id="extraDuration" class="form-control" value="5" min="1" max="30">
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-block mt-3" id="calculateExtraBtn">
+                            <i class="fas fa-calculator"></i>
+                            Calculate Savings
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 class="card-title">
+                            <i class="fas fa-chart-line"></i>
+                            Extra Payment Impact
+                        </h4>
+                        
+                        <div id="extraPaymentResults" class="d-none">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-value text-success" id="monthsSaved">0</div>
+                                    <div class="stat-label">Months Saved</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value text-success" id="interestSaved">$0</div>
+                                    <div class="stat-label">Interest Saved</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="totalExtraPaid">$0</div>
+                                    <div class="stat-label">Total Extra Paid</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value text-success" id="netSavings">$0</div>
+                                    <div class="stat-label">Net Savings</div>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-container mt-4">
+                                <canvas id="extraPaymentChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div id="extraPaymentEmpty" class="text-center py-5">
+                            <i class="fas fa-calculator fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Configure extra payments to see potential savings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Refinance Analysis Tab -->
+            <div class="tab-content" id="refinance-content">
+                <div class="grid grid-2 gap-4">
+                    <div class="card">
+                        <h4 class="card-title">
+                            <i class="fas fa-exchange-alt"></i>
+                            Refinance Calculator
+                        </h4>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Current Loan Balance</label>
+                            <div class="input-with-suffix">
+                                <input type="number" id="currentBalance" class="form-control" value="320000" min="0" step="1000">
+                                <span class="input-suffix">$</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Current Interest Rate</label>
+                            <div class="input-with-suffix">
+                                <input type="number" id="currentRefinanceRate" class="form-control" value="6.196" min="0.1" max="20" step="0.001">
+                                <span class="input-suffix">%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Remaining Loan Term</label>
+                            <input type="number" id="remainingTerm" class="form-control" value="30" min="1" max="40">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">New Interest Rate</label>
+                            <div class="input-with-suffix">
+                                <input type="number" id="newRefinanceRate" class="form-control" value="5.5" min="0.1" max="20" step="0.001">
+                                <span class="input-suffix">%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Closing Costs</label>
+                            <div class="input-with-suffix">
+                                <input type="number" id="closingCosts" class="form-control" value="5000" min="0" step="100">
+                                <span class="input-suffix">$</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-block mt-3" id="calculateRefinanceBtn">
+                            <i class="fas fa-calculator"></i>
+                            Analyze Refinance
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 class="card-title">
+                            <i class="fas fa-chart-bar"></i>
+                            Refinance Analysis
+                        </h4>
+                        
+                        <div id="refinanceResults" class="d-none">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-value text-success" id="monthlySavings">$0</div>
+                                    <div class="stat-label">Monthly Savings</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value text-success" id="totalSavings">$0</div>
+                                    <div class="stat-label">Total Savings</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="breakEven">0 months</div>
+                                    <div class="stat-label">Break-even Period</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="roi">0%</div>
+                                    <div class="stat-label">ROI</div>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-container mt-4">
+                                <canvas id="refinanceChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div id="refinanceEmpty" class="text-center py-5">
+                            <i class="fas fa-exchange-alt fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Enter refinance details to see potential savings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="history-content">
+                <div class="d-flex justify-between align-center mb-4">
+                    <h4 class="mb-0">Saved Calculations</h4>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline" id="exportHistoryBtn">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn btn-danger" id="clearHistoryBtn">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="historyList" class="table-responsive">
+                    <!-- History will be loaded here -->
+                </div>
+                
+                <div id="emptyHistory" class="text-center py-5">
+                    <i class="fas fa-history fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">No saved calculations yet</h4>
+                    <p class="text-muted">Your saved mortgage calculations will appear here</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Comparison Section -->
+        <div class="card full-width mt-5">
+            <h3 class="card-title">
+                <i class="fas fa-chart-line"></i>
+                Current Mortgage Market
+            </h3>
+            
+            <div class="grid grid-4">
+                <div class="stat-card">
+                    <div class="stat-value text-primary">6.196%</div>
+                    <div class="stat-label">30-Year Fixed</div>
+                    <div class="text-sm text-success">↓ 0.12% from last week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">5.32%</div>
+                    <div class="stat-label">15-Year Fixed</div>
+                    <div class="text-sm text-success">↓ 0.08% from last week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">5.75%</div>
+                    <div class="stat-label">5/1 ARM</div>
+                    <div class="text-sm text-warning">↑ 0.05% from last week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">7.2%</div>
+                    <div class="stat-label">Jumbo Loan</div>
+                    <div class="text-sm text-success">↓ 0.15% from last week</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+            <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+            <a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a>
+            <a href="#"><i class="fas fa-envelope"></i> Contact Us</a>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2023 Ultimate Mortgage Calculator. This tool is for educational purposes only. Consult with a financial advisor for personalized advice.</p>
+            <p class="text-sm text-muted mt-2">Rates and calculations are estimates. Actual loan terms may vary.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> Help & Guide</h3>
+                <button class="modal-close" data-modal="helpModal">&times;</button>
+            </div>
+            <div class="form-group">
+                <h4>How to Use This Calculator</h4>
+                <p>1. Enter your home price and down payment amount</p>
+                <p>2. Select your loan term (30 years is standard)</p>
+                <p>3. Enter your interest rate (check current rates above)</p>
+                <p>4. Add property taxes, insurance, and other costs in Advanced Options</p>
+                <p>5. Click Calculate to see your results</p>
+                
+                <h4 class="mt-4">Tips & Recommendations</h4>
+                <ul>
+                    <li>Aim for 20% down payment to avoid PMI</li>
+                    <li>Consider extra payments to save on interest</li>
+                    <li>Use the refinance calculator if rates drop 0.75% or more</li>
+                    <li>Save your calculations for future reference</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-download"></i> Export Options</h3>
+                <button class="modal-close" data-modal="exportModal">&times;</button>
+            </div>
+            <div class="form-group">
+                <p>Choose export format:</p>
+                <div class="grid grid-2 gap-3 mt-3">
+                    <button class="btn btn-outline" id="exportPDF">
+                        <i class="fas fa-file-pdf"></i> PDF Report
+                    </button>
+                    <button class="btn btn-outline" id="exportCSV">
+                        <i class="fas fa-file-csv"></i> CSV Data
+                    </button>
+                    <button class="btn btn-outline" id="exportJSON">
+                        <i class="fas fa-file-code"></i> JSON
+                    </button>
+                    <button class="btn btn-outline" id="exportExcel">
+                        <i class="fas fa-file-excel"></i> Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Calculation completed successfully!</span>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== Application State =====
+        const AppState = {
+            currentCalculation: null,
+            mortgageHistory: [],
+            charts: {},
+            theme: localStorage.getItem('mortgageTheme') || 'light',
+            settings: {
+                autoSave: true,
+                notifications: true,
+                currency: 'USD',
+                dateFormat: 'MM/DD/YYYY'
+            }
+        };
+
+        // ===== DOM Elements =====
+        const elements = {
+            // Input elements
+            homePrice: document.getElementById('homePrice'),
+            homePriceRange: document.getElementById('homePriceRange'),
+            downPayment: document.getElementById('downPayment'),
+            downPaymentRange: document.getElementById('downPaymentRange'),
+            loanTerm: document.getElementById('loanTerm'),
+            interestRate: document.getElementById('interestRate'),
+            interestRateRange: document.getElementById('interestRateRange'),
+            startDate: document.getElementById('startDate'),
+            propertyTax: document.getElementById('propertyTax'),
+            homeInsurance: document.getElementById('homeInsurance'),
+            pmi: document.getElementById('pmi'),
+            hoa: document.getElementById('hoa'),
+            otherCosts: document.getElementById('otherCosts'),
+            
+            // Display elements
+            monthlyPayment: document.getElementById('monthlyPayment'),
+            totalPayment: document.getElementById('totalPayment'),
+            principalInterest: document.getElementById('principalInterest'),
+            propertyTaxMonthly: document.getElementById('propertyTaxMonthly'),
+            homeInsuranceMonthly: document.getElementById('homeInsuranceMonthly'),
+            otherMonthly: document.getElementById('otherMonthly'),
+            equityProgress: document.getElementById('equityProgress'),
+            
+            // Range value displays
+            homePriceValue: document.getElementById('homePriceValue'),
+            downPaymentValue: document.getElementById('downPaymentValue'),
+            interestRateValue: document.getElementById('interestRateValue'),
+            
+            // Tabs
+            tabs: document.querySelectorAll('.tab'),
+            tabContents: document.querySelectorAll('.tab-content'),
+            
+            // Buttons
+            calculateBtn: document.getElementById('calculateBtn'),
+            resetBtn: document.getElementById('resetBtn'),
+            exampleBtn: document.getElementById('exampleBtn'),
+            saveScenarioBtn: document.getElementById('saveScenarioBtn'),
+            shareBtn: document.getElementById('shareBtn'),
+            themeToggle: document.getElementById('themeToggle'),
+            printBtn: document.getElementById('printBtn'),
+            helpBtn: document.getElementById('helpBtn'),
+            toggleAdvanced: document.getElementById('toggleAdvanced'),
+            calculateExtraBtn: document.getElementById('calculateExtraBtn'),
+            calculateRefinanceBtn: document.getElementById('calculateRefinanceBtn'),
+            exportHistoryBtn: document.getElementById('exportHistoryBtn'),
+            clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+            
+            // Advanced options
+            advancedOptions: document.getElementById('advancedOptions'),
+            
+            // Modals
+            modals: document.querySelectorAll('.modal'),
+            modalCloses: document.querySelectorAll('.modal-close'),
+            
+            // Notification
+            notification: document.getElementById('notification'),
+            notificationText: document.getElementById('notificationText'),
+            
+            // History
+            historyList: document.getElementById('historyList'),
+            emptyHistory: document.getElementById('emptyHistory'),
+            
+            // Extra payment results
+            extraPaymentResults: document.getElementById('extraPaymentResults'),
+            extraPaymentEmpty: document.getElementById('extraPaymentEmpty'),
+            monthsSaved: document.getElementById('monthsSaved'),
+            interestSaved: document.getElementById('interestSaved'),
+            totalExtraPaid: document.getElementById('totalExtraPaid'),
+            netSavings: document.getElementById('netSavings'),
+            
+            // Refinance results
+            refinanceResults: document.getElementById('refinanceResults'),
+            refinanceEmpty: document.getElementById('refinanceEmpty'),
+            monthlySavings: document.getElementById('monthlySavings'),
+            totalSavings: document.getElementById('totalSavings'),
+            breakEven: document.getElementById('breakEven'),
+            roi: document.getElementById('roi')
+        };
+
+        // ===== Utility Functions =====
+        const utils = {
+            formatCurrency: (amount, decimals = 0) => {
+                return new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD',
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                }).format(amount);
+            },
+            
+            formatPercent: (value, decimals = 3) => {
+                return value.toFixed(decimals) + '%';
+            },
+            
+            formatNumber: (number) => {
+                return new Intl.NumberFormat().format(number);
+            },
+            
+            calculateMonthlyPayment: (principal, annualRate, years) => {
+                const monthlyRate = annualRate / 100 / 12;
+                const numberOfPayments = years * 12;
+                
+                if (monthlyRate === 0) {
+                    return principal / numberOfPayments;
+                }
+                
+                return principal * monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments) / 
+                       (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+            },
+            
+            showNotification: (message, type = 'success', duration = 3000) => {
+                elements.notificationText.textContent = message;
+                elements.notification.className = `notification ${type}`;
+                elements.notification.classList.add('active');
+                
+                setTimeout(() => {
+                    elements.notification.classList.remove('active');
+                }, duration);
+            },
+            
+            saveToLocalStorage: (key, data) => {
+                try {
+                    localStorage.setItem(key, JSON.stringify(data));
+                    return true;
+                } catch (e) {
+                    console.error('Error saving to localStorage:', e);
+                    return false;
+                }
+            },
+            
+            loadFromLocalStorage: (key, defaultValue = null) => {
+                try {
+                    const data = localStorage.getItem(key);
+                    return data ? JSON.parse(data) : defaultValue;
+                } catch (e) {
+                    console.error('Error loading from localStorage:', e);
+                    return defaultValue;
+                }
+            },
+            
+            generateId: () => {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2);
+            }
+        };
+
+        // ===== Mortgage Calculator =====
+        class MortgageCalculator {
+            constructor() {
+                this.currentCalculation = null;
+                this.charts = {};
+            }
+            
+            calculate() {
+                // Get input values
+                const homePrice = parseFloat(elements.homePrice.value) || 400000;
+                const downPayment = parseFloat(elements.downPayment.value) || 80000;
+                const loanTerm = parseInt(elements.loanTerm.value) || 30;
+                const interestRate = parseFloat(elements.interestRate.value) || 6.196;
+                const propertyTax = parseFloat(elements.propertyTax.value) || 4800;
+                const homeInsurance = parseFloat(elements.homeInsurance.value) || 1500;
+                const pmi = parseFloat(elements.pmi.value) || 0;
+                const hoa = parseFloat(elements.hoa.value) || 0;
+                const otherCosts = parseFloat(elements.otherCosts.value) || 0;
+                
+                // Calculate loan amount
+                const loanAmount = homePrice - downPayment;
+                
+                // Calculate monthly payments
+                const monthlyPrincipalInterest = utils.calculateMonthlyPayment(loanAmount, interestRate, loanTerm);
+                const monthlyPropertyTax = propertyTax / 12;
+                const monthlyHomeInsurance = homeInsurance / 12;
+                const monthlyOther = pmi + hoa + otherCosts;
+                
+                // Calculate totals
+                const totalMonthly = monthlyPrincipalInterest + monthlyPropertyTax + monthlyHomeInsurance + monthlyOther;
+                const totalPayments = monthlyPrincipalInterest * loanTerm * 12;
+                const totalInterest = totalPayments - loanAmount;
+                
+                // Store current calculation
+                this.currentCalculation = {
+                    id: utils.generateId(),
+                    timestamp: new Date().toISOString(),
+                    homePrice,
+                    downPayment,
+                    loanTerm,
+                    interestRate,
+                    loanAmount,
+                    monthlyPrincipalInterest,
+                    monthlyPropertyTax,
+                    monthlyHomeInsurance,
+                    monthlyOther,
+                    totalMonthly,
+                    totalPayments,
+                    totalInterest,
+                    propertyTax,
+                    homeInsurance,
+                    pmi,
+                    hoa,
+                    otherCosts
+                };
+                
+                return this.currentCalculation;
+            }
+            
+            updateDisplay(calculation) {
+                // Update main displays
+                elements.monthlyPayment.textContent = utils.formatCurrency(calculation.totalMonthly, 0);
+                elements.totalPayment.textContent = utils.formatCurrency(calculation.totalPayments, 0);
+                elements.principalInterest.textContent = utils.formatCurrency(calculation.monthlyPrincipalInterest, 0);
+                elements.propertyTaxMonthly.textContent = utils.formatCurrency(calculation.monthlyPropertyTax, 0);
+                elements.homeInsuranceMonthly.textContent = utils.formatCurrency(calculation.monthlyHomeInsurance, 0);
+                elements.otherMonthly.textContent = utils.formatCurrency(calculation.monthlyOther, 0);
+                
+                // Update equity progress
+                const equityPercent = (calculation.downPayment / calculation.homePrice) * 100;
+                elements.equityProgress.style.width = `${equityPercent}%`;
+                
+                // Update range value displays
+                elements.homePriceValue.textContent = utils.formatCurrency(calculation.homePrice, 0);
+                elements.downPaymentValue.textContent = `${utils.formatCurrency(calculation.downPayment, 0)} (${((calculation.downPayment / calculation.homePrice) * 100).toFixed(1)}%)`;
+                elements.interestRateValue.textContent = utils.formatPercent(calculation.interestRate);
+            }
+            
+            generateAmortizationSchedule(calculation) {
+                const schedule = [];
+                let balance = calculation.loanAmount;
+                const monthlyRate = calculation.interestRate / 100 / 12;
+                const monthlyPayment = calculation.monthlyPrincipalInterest;
+                const totalPayments = calculation.loanTerm * 12;
+                
+                let cumulativeInterest = 0;
+                
+                for (let year = 1; year <= calculation.loanTerm; year++) {
+                    let yearInterest = 0;
+                    let yearPrincipal = 0;
+                    
+                    for (let month = 1; month <= 12; month++) {
+                        const monthNumber = (year - 1) * 12 + month;
+                        if (monthNumber > totalPayments) break;
+                        
+                        const interestPayment = balance * monthlyRate;
+                        const principalPayment = monthlyPayment - interestPayment;
+                        
+                        yearInterest += interestPayment;
+                        yearPrincipal += principalPayment;
+                        cumulativeInterest += interestPayment;
+                        
+                        balance -= principalPayment;
+                        if (balance < 0) balance = 0;
+                    }
+                    
+                    schedule.push({
+                        year,
+                        totalPayment: (yearPrincipal + yearInterest),
+                        principalPaid: yearPrincipal,
+                        interestPaid: yearInterest,
+                        remainingBalance: balance,
+                        equityPercent: ((calculation.homePrice - balance) / calculation.homePrice * 100).toFixed(1)
+                    });
+                }
+                
+                return schedule;
+            }
+            
+            updateAmortizationChart(schedule) {
+                const ctx = document.getElementById('amortizationChart').getContext('2d');
+                
+                // Destroy existing chart if it exists
+                if (this.charts.amortization) {
+                    this.charts.amortization.destroy();
+                }
+                
+                const years = schedule.map(item => item.year);
+                const balances = schedule.map(item => item.remainingBalance);
+                const principals = schedule.map(item => item.principalPaid);
+                const interests = schedule.map(item => item.interestPaid);
+                
+                this.charts.amortization = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: years,
+                        datasets: [
+                            {
+                                label: 'Remaining Balance',
+                                data: balances,
+                                borderColor: '#2563eb',
+                                backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                                fill: true,
+                                tension: 0.4
+                            },
+                            {
+                                label: 'Principal Paid',
+                                data: principals,
+                                borderColor: '#10b981',
+                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                fill: true,
+                                tension: 0.4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                callbacks: {
+                                    label: function(context) {
+                                        return `${context.dataset.label}: ${utils.formatCurrency(context.raw)}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Year'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: 'Amount ($)'
+                                },
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+                
+                // Update annual table
+                this.updateAmortizationTable(schedule);
+            }
+            
+            updateAmortizationTable(schedule) {
+                const tbody = document.getElementById('annualTableBody');
+                let html = '';
+                
+                schedule.forEach(item => {
+                    html += `
+                        <tr>
+                            <td>${item.year}</td>
+                            <td>${utils.formatCurrency(item.totalPayment)}</td>
+                            <td>${utils.formatCurrency(item.principalPaid)}</td>
+                            <td>${utils.formatCurrency(item.interestPaid)}</td>
+                            <td>${utils.formatCurrency(item.remainingBalance)}</td>
+                            <td>${item.equityPercent}%</td>
+                        </tr>
+                    `;
+                });
+                
+                tbody.innerHTML = html;
+            }
+            
+            updatePaymentChart(calculation) {
+                const ctx = document.getElementById('paymentChart').getContext('2d');
+                
+                if (this.charts.payment) {
+                    this.charts.payment.destroy();
+                }
+                
+                const data = [
+                    calculation.monthlyPrincipalInterest,
+                    calculation.monthlyPropertyTax,
+                    calculation.monthlyHomeInsurance,
+                    calculation.monthlyOther
+                ];
+                
+                const total = data.reduce((a, b) => a + b, 0);
+                const percentages = data.map(value => ((value / total) * 100).toFixed(1));
+                
+                this.charts.payment = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [
+                            `Principal & Interest (${percentages[0]}%)`,
+                            `Property Tax (${percentages[1]}%)`,
+                            `Home Insurance (${percentages[2]}%)`,
+                            `Other Costs (${percentages[3]}%)`
+                        ],
+                        datasets: [{
+                            data: data,
+                            backgroundColor: [
+                                '#2563eb',
+                                '#10b981',
+                                '#f59e0b',
+                                '#8b5cf6'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 20,
+                                    font: {
+                                        size: 12
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const label = context.label || '';
+                                        const value = context.raw || 0;
+                                        return `${label.split('(')[0].trim()}: ${utils.formatCurrency(value)}`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // ===== History Manager =====
+        class HistoryManager {
+            constructor() {
+                this.history = utils.loadFromLocalStorage('mortgageHistory', []);
+                this.maxHistoryItems = 50;
+            }
+            
+            saveCalculation(calculation) {
+                // Add metadata
+                const historyItem = {
+                    ...calculation,
+                    id: calculation.id || utils.generateId(),
+                    savedAt: new Date().toISOString(),
+                    scenarioName: `Calculation ${new Date().toLocaleDateString()}`
+                };
+                
+                // Add to beginning of array
+                this.history.unshift(historyItem);
+                
+                // Keep only latest items
+                if (this.history.length > this.maxHistoryItems) {
+                    this.history = this.history.slice(0, this.maxHistoryItems);
+                }
+                
+                // Save to localStorage
+                utils.saveToLocalStorage('mortgageHistory', this.history);
+                
+                return historyItem;
+            }
+            
+            deleteCalculation(id) {
+                this.history = this.history.filter(item => item.id !== id);
+                utils.saveToLocalStorage('mortgageHistory', this.history);
+                return true;
+            }
+            
+            clearAll() {
+                this.history = [];
+                utils.saveToLocalStorage('mortgageHistory', this.history);
+                return true;
+            }
+            
+            loadCalculation(id) {
+                return this.history.find(item => item.id === id);
+            }
+            
+            updateDisplay() {
+                if (this.history.length === 0) {
+                    elements.historyList.style.display = 'none';
+                    elements.emptyHistory.style.display = 'block';
+                    return;
+                }
+                
+                elements.historyList.style.display = 'block';
+                elements.emptyHistory.style.display = 'none';
+                
+                let html = `
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Home Price</th>
+                                <th>Down Payment</th>
+                                <th>Interest Rate</th>
+                                <th>Monthly Payment</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                this.history.forEach(item => {
+                    const date = new Date(item.savedAt).toLocaleDateString();
+                    
+                    html += `
+                        <tr>
+                            <td>${date}</td>
+                            <td>${utils.formatCurrency(item.homePrice)}</td>
+                            <td>${utils.formatCurrency(item.downPayment)}</td>
+                            <td>${utils.formatPercent(item.interestRate)}</td>
+                            <td class="text-primary font-weight-bold">${utils.formatCurrency(item.totalMonthly)}</td>
+                            <td>
+                                <button class="btn btn-outline btn-sm" onclick="loadHistoryCalculation('${item.id}')">
+                                    <i class="fas fa-upload"></i>
+                                </button>
+                                <button class="btn btn-outline btn-sm" onclick="deleteHistoryCalculation('${item.id}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `</tbody></table>`;
+                elements.historyList.innerHTML = html;
+            }
+            
+            exportToCSV() {
+                if (this.history.length === 0) {
+                    return null;
+                }
+                
+                const headers = ['Date', 'Home Price', 'Down Payment', 'Loan Term', 'Interest Rate', 'Monthly Payment', 'Total Interest'];
+                const rows = this.history.map(item => [
+                    new Date(item.savedAt).toLocaleDateString(),
+                    item.homePrice,
+                    item.downPayment,
+                    item.loanTerm,
+                    item.interestRate,
+                    item.totalMonthly,
+                    item.totalInterest
+                ]);
+                
+                const csvContent = [
+                    headers.join(','),
+                    ...rows.map(row => row.join(','))
+                ].join('\n');
+                
+                return csvContent;
+            }
+        }
+
+        // ===== Extra Payments Calculator =====
+        class ExtraPaymentsCalculator {
+            calculateImpact(baseCalculation, extraAmount, frequency, startYear, duration) {
+                const loanAmount = baseCalculation.loanAmount;
+                const monthlyRate = baseCalculation.interestRate / 100 / 12;
+                const baseMonthlyPayment = baseCalculation.monthlyPrincipalInterest;
+                const totalMonths = baseCalculation.loanTerm * 12;
+                
+                let balance = loanAmount;
+                let totalInterest = 0;
+                let extraPaymentsTotal = 0;
+                let month = 0;
+                
+                while (balance > 0 && month < totalMonths * 2) {
+                    month++;
+                    const currentYear = Math.ceil(month / 12);
+                    
+                    // Calculate base payment
+                    const interestPayment = balance * monthlyRate;
+                    let principalPayment = baseMonthlyPayment - interestPayment;
+                    
+                    // Add extra payment if applicable
+                    const shouldAddExtra = extraAmount > 0 && 
+                        currentYear >= startYear && 
+                        currentYear < startYear + duration;
+                    
+                    if (shouldAddExtra) {
+                        let extraThisMonth = 0;
+                        
+                        switch (frequency) {
+                            case 'monthly':
+                                extraThisMonth = extraAmount;
+                                break;
+                            case 'yearly':
+                                if (month % 12 === 0) {
+                                    extraThisMonth = extraAmount * 12;
+                                }
+                                break;
+                            case 'biweekly':
+                                // Simplified: every other month
+                                if (month % 2 === 0) {
+                                    extraThisMonth = extraAmount * 2;
+                                }
+                                break;
+                            case 'onetime':
+                                if (month === startYear * 12) {
+                                    extraThisMonth = extraAmount;
+                                }
+                                break;
+                        }
+                        
+                        if (extraThisMonth > 0) {
+                            principalPayment += extraThisMonth;
+                            extraPaymentsTotal += extraThisMonth;
+                        }
+                    }
+                    
+                    balance -= principalPayment;
+                    totalInterest += interestPayment;
+                    
+                    if (balance <= 0) {
+                        balance = 0;
+                        break;
+                    }
+                }
+                
+                const originalTotalInterest = baseCalculation.totalInterest;
+                const monthsSaved = totalMonths - month;
+                const interestSaved = originalTotalInterest - totalInterest;
+                const netSavings = interestSaved - extraPaymentsTotal;
+                
+                return {
+                    monthsSaved,
+                    interestSaved,
+                    extraPaymentsTotal,
+                    netSavings,
+                    newLoanTerm: month / 12
+                };
+            }
+            
+            updateDisplay(results) {
+                elements.monthsSaved.textContent = results.monthsSaved;
+                elements.interestSaved.textContent = utils.formatCurrency(results.interestSaved);
+                elements.totalExtraPaid.textContent = utils.formatCurrency(results.extraPaymentsTotal);
+                elements.netSavings.textContent = utils.formatCurrency(results.netSavings);
+                
+                elements.extraPaymentResults.classList.remove('d-none');
+                elements.extraPaymentEmpty.classList.add('d-none');
+            }
+        }
+
+        // ===== Refinance Calculator =====
+        class RefinanceCalculator {
+            calculateSavings(currentBalance, currentRate, remainingTerm, newRate, closingCosts) {
+                const currentMonthly = utils.calculateMonthlyPayment(currentBalance, currentRate, remainingTerm);
+                const newMonthly = utils.calculateMonthlyPayment(currentBalance, newRate, remainingTerm);
+                
+                const monthlySavings = currentMonthly - newMonthly;
+                const totalSavings = monthlySavings * remainingTerm * 12;
+                const breakEvenMonths = closingCosts / monthlySavings;
+                const roi = (totalSavings - closingCosts) / closingCosts * 100;
+                
+                return {
+                    monthlySavings,
+                    totalSavings,
+                    breakEvenMonths,
+                    roi,
+                    currentMonthly,
+                    newMonthly
+                };
+            }
+            
+            updateDisplay(results) {
+                elements.monthlySavings.textContent = utils.formatCurrency(results.monthlySavings);
+                elements.totalSavings.textContent = utils.formatCurrency(results.totalSavings);
+                elements.breakEven.textContent = `${Math.ceil(results.breakEvenMonths)} months`;
+                elements.roi.textContent = `${results.roi.toFixed(1)}%`;
+                
+                elements.refinanceResults.classList.remove('d-none');
+                elements.refinanceEmpty.classList.add('d-none');
+            }
+        }
+
+        // ===== Application Initialization =====
+        class MortgageApp {
+            constructor() {
+                this.calculator = new MortgageCalculator();
+                this.historyManager = new HistoryManager();
+                this.extraPaymentsCalculator = new ExtraPaymentsCalculator();
+                this.refinanceCalculator = new RefinanceCalculator();
+                
+                this.init();
+            }
+            
+            init() {
+                // Initialize theme
+                this.initTheme();
+                
+                // Initialize event listeners
+                this.initEventListeners();
+                
+                // Initialize range inputs
+                this.initRangeInputs();
+                
+                // Initialize tabs
+                this.initTabs();
+                
+                // Load history
+                this.historyManager.updateDisplay();
+                
+                // Perform initial calculation
+                this.performCalculation();
+            }
+            
+            initTheme() {
+                document.body.setAttribute('data-theme', AppState.theme);
+                const icon = elements.themeToggle.querySelector('i');
+                icon.className = AppState.theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            }
+            
+            initEventListeners() {
+                // Calculate button
+                elements.calculateBtn.addEventListener('click', () => this.performCalculation());
+                
+                // Reset button
+                elements.resetBtn.addEventListener('click', () => this.resetCalculator());
+                
+                // Example button
+                elements.exampleBtn.addEventListener('click', () => this.loadExample());
+                
+                // Save scenario button
+                elements.saveScenarioBtn.addEventListener('click', () => this.saveCurrentCalculation());
+                
+                // Share button
+                elements.shareBtn.addEventListener('click', () => this.shareCalculation());
+                
+                // Theme toggle
+                elements.themeToggle.addEventListener('click', () => this.toggleTheme());
+                
+                // Print button
+                elements.printBtn.addEventListener('click', () => window.print());
+                
+                // Help button
+                elements.helpBtn.addEventListener('click', () => this.showModal('helpModal'));
+                
+                // Advanced options toggle
+                elements.toggleAdvanced.addEventListener('click', () => {
+                    elements.advancedOptions.classList.toggle('d-none');
+                    const icon = elements.toggleAdvanced.querySelector('i');
+                    if (elements.advancedOptions.classList.contains('d-none')) {
+                        elements.toggleAdvanced.innerHTML = '<i class="fas fa-sliders-h"></i> Advanced Options';
+                    } else {
+                        elements.toggleAdvanced.innerHTML = '<i class="fas fa-chevron-up"></i> Hide Advanced';
+                    }
+                });
+                
+                // Extra payments calculation
+                elements.calculateExtraBtn.addEventListener('click', () => this.calculateExtraPayments());
+                
+                // Refinance calculation
+                elements.calculateRefinanceBtn.addEventListener('click', () => this.calculateRefinance());
+                
+                // Export history
+                elements.exportHistoryBtn.addEventListener('click', () => this.exportHistory());
+                
+                // Clear history
+                elements.clearHistoryBtn.addEventListener('click', () => this.clearHistory());
+                
+                // Modal close buttons
+                elements.modalCloses.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const modalId = e.target.getAttribute('data-modal');
+                        this.hideModal(modalId);
+                    });
+                });
+                
+                // Close modals when clicking outside
+                elements.modals.forEach(modal => {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) {
+                            modal.classList.remove('active');
+                        }
+                    });
+                });
+                
+                // Auto-calculate on input changes
+                const autoCalculateInputs = [
+                    'homePrice', 'downPayment', 'loanTerm', 'interestRate',
+                    'propertyTax', 'homeInsurance', 'pmi', 'hoa', 'otherCosts'
+                ];
+                
+                autoCalculateInputs.forEach(id => {
+                    document.getElementById(id).addEventListener('input', () => {
+                        if (AppState.settings.autoSave) {
+                            this.performCalculation();
+                        }
+                    });
+                });
+            }
+            
+            initRangeInputs() {
+                // Home price range
+                elements.homePrice.addEventListener('input', () => {
+                    elements.homePriceRange.value = elements.homePrice.value;
+                    this.updateRangeValue('homePrice');
+                    if (AppState.settings.autoSave) this.performCalculation();
+                });
+                
+                elements.homePriceRange.addEventListener('input', () => {
+                    elements.homePrice.value = elements.homePriceRange.value;
+                    this.updateRangeValue('homePrice');
+                    if (AppState.settings.autoSave) this.performCalculation();
+                });
+                
+                // Down payment range
+                elements.downPayment.addEventListener('input', () => {
+                    elements.downPaymentRange.value = elements.downPayment.value;
+                    this.updateRangeValue('downPayment');
+                    if (AppState.settings.autoSave) this.performCalculation();
+                });
+                
+                elements.downPaymentRange.addEventListener('input', () => {
+                    elements.downPayment.value = elements.downPaymentRange.value;
+                    this.updateRangeValue('downPayment');
+                    if (AppState.settings.autoSave) this.performCalculation();
+                });
+                
+                // Interest rate range
+                elements.interestRate.addEventListener('input', () => {
+                    elements.interestRateRange.value = elements.interestRate.value;
+                    this.updateRangeValue('interestRate');
+                    if (AppState.settings.autoSave) this.performCalculation();
+                });
+                
+                elements.interestRateRange.addEventListener('input', () => {
+                    elements.interestRate.value = elements.interestRateRange.value;
+                    this.updateRangeValue('interestRate');
+                    if (AppState.settings.autoSave) this.performCalculation();
+                });
+            }
+            
+            initTabs() {
+                elements.tabs.forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        const tabId = e.target.getAttribute('data-tab');
+                        this.switchTab(tabId);
+                    });
+                });
+                
+                // Sub-tabs
+                document.querySelectorAll('.tab[data-subtab]').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        const subtabId = e.target.getAttribute('data-subtab');
+                        this.switchSubTab(subtabId);
+                    });
+                });
+            }
+            
+            updateRangeValue(type) {
+                switch(type) {
+                    case 'homePrice':
+                        elements.homePriceValue.textContent = utils.formatCurrency(parseFloat(elements.homePrice.value));
+                        break;
+                    case 'downPayment':
+                        const homePrice = parseFloat(elements.homePrice.value);
+                        const downPayment = parseFloat(elements.downPayment.value);
+                        const percent = homePrice > 0 ? (downPayment / homePrice * 100).toFixed(1) : 0;
+                        elements.downPaymentValue.textContent = `${utils.formatCurrency(downPayment)} (${percent}%)`;
+                        break;
+                    case 'interestRate':
+                        elements.interestRateValue.textContent = utils.formatPercent(parseFloat(elements.interestRate.value));
+                        break;
+                }
+            }
+            
+            performCalculation() {
+                const calculation = this.calculator.calculate();
+                this.calculator.updateDisplay(calculation);
+                
+                const schedule = this.calculator.generateAmortizationSchedule(calculation);
+                this.calculator.updateAmortizationChart(schedule);
+                this.calculator.updatePaymentChart(calculation);
+                
+                if (AppState.settings.notifications) {
+                    utils.showNotification('Calculation updated successfully!');
+                }
+            }
+            
+            saveCurrentCalculation() {
+                if (!this.calculator.currentCalculation) {
+                    utils.showNotification('Please calculate first!', 'error');
+                    return;
+                }
+                
+                const saved = this.historyManager.saveCalculation(this.calculator.currentCalculation);
+                this.historyManager.updateDisplay();
+                
+                utils.showNotification('Calculation saved to history!', 'success');
+                
+                // Switch to history tab
+                this.switchTab('history');
+            }
+            
+            shareCalculation() {
+                if (!this.calculator.currentCalculation) {
+                    utils.showNotification('Please calculate first!', 'error');
+                    return;
+                }
+                
+                const calculation = this.calculator.currentCalculation;
+                const shareText = `My mortgage calculation: ${utils.formatCurrency(calculation.totalMonthly)}/month for ${calculation.loanTerm} years at ${calculation.interestRate}% interest.`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Mortgage Calculation',
+                        text: shareText,
+                        url: window.location.href
+                    });
+                } else {
+                    navigator.clipboard.writeText(shareText)
+                        .then(() => utils.showNotification('Calculation copied to clipboard!'))
+                        .catch(() => utils.showNotification('Failed to copy to clipboard', 'error'));
+                }
+            }
+            
+            resetCalculator() {
+                elements.homePrice.value = 400000;
+                elements.downPayment.value = 80000;
+                elements.loanTerm.value = 30;
+                elements.interestRate.value = 6.196;
+                elements.propertyTax.value = 4800;
+                elements.homeInsurance.value = 1500;
+                elements.pmi.value = 0;
+                elements.hoa.value = 0;
+                elements.otherCosts.value = 0;
+                
+                this.updateRangeValue('homePrice');
+                this.updateRangeValue('downPayment');
+                this.updateRangeValue('interestRate');
+                
+                this.performCalculation();
+                
+                utils.showNotification('Calculator reset to default values', 'warning');
+            }
+            
+            loadExample() {
+                elements.homePrice.value = 500000;
+                elements.downPayment.value = 100000;
+                elements.loanTerm.value = 15;
+                elements.interestRate.value = 5.5;
+                elements.propertyTax.value = 6000;
+                elements.homeInsurance.value = 1800;
+                elements.pmi.value = 0;
+                elements.hoa.value = 150;
+                elements.otherCosts.value = 200;
+                
+                this.updateRangeValue('homePrice');
+                this.updateRangeValue('downPayment');
+                this.updateRangeValue('interestRate');
+                
+                this.performCalculation();
+                
+                utils.showNotification('Example calculation loaded!', 'success');
+            }
+            
+            toggleTheme() {
+                const newTheme = AppState.theme === 'light' ? 'dark' : 'light';
+                AppState.theme = newTheme;
+                document.body.setAttribute('data-theme', newTheme);
+                localStorage.setItem('mortgageTheme', newTheme);
+                
+                const icon = elements.themeToggle.querySelector('i');
+                icon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            }
+            
+            switchTab(tabId) {
+                // Update active tab
+                elements.tabs.forEach(tab => {
+                    tab.classList.toggle('active', tab.getAttribute('data-tab') === tabId);
+                });
+                
+                // Show active content
+                elements.tabContents.forEach(content => {
+                    content.classList.toggle('active', content.id === `${tabId}-content`);
+                });
+            }
+            
+            switchSubTab(subtabId) {
+                // Update active subtab
+                document.querySelectorAll('.tab[data-subtab]').forEach(tab => {
+                    tab.classList.toggle('active', tab.getAttribute('data-subtab') === subtabId);
+                });
+                
+                // Show active content
+                document.querySelectorAll('.tab-content[id$="-schedule"]').forEach(content => {
+                    content.classList.toggle('active', content.id === `${subtabId}-schedule`);
+                });
+            }
+            
+            showModal(modalId) {
+                document.getElementById(modalId).classList.add('active');
+            }
+            
+            hideModal(modalId) {
+                document.getElementById(modalId).classList.remove('active');
+            }
+            
+            calculateExtraPayments() {
+                if (!this.calculator.currentCalculation) {
+                    utils.showNotification('Please calculate a mortgage first!', 'error');
+                    return;
+                }
+                
+                const extraAmount = parseFloat(document.getElementById('extraPaymentAmount').value) || 0;
+                const frequency = document.getElementById('extraPaymentFrequency').value;
+                const startYear = parseInt(document.getElementById('extraStartYear').value) || 1;
+                const duration = parseInt(document.getElementById('extraDuration').value) || 5;
+                
+                if (extraAmount <= 0) {
+                    utils.showNotification('Please enter a valid extra payment amount', 'error');
+                    return;
+                }
+                
+                const results = this.extraPaymentsCalculator.calculateImpact(
+                    this.calculator.currentCalculation,
+                    extraAmount,
+                    frequency,
+                    startYear,
+                    duration
+                );
+                
+                this.extraPaymentsCalculator.updateDisplay(results);
+                utils.showNotification('Extra payments impact calculated!', 'success');
+            }
+            
+            calculateRefinance() {
+                const currentBalance = parseFloat(document.getElementById('currentBalance').value) || 0;
+                const currentRate = parseFloat(document.getElementById('currentRefinanceRate').value) || 0;
+                const remainingTerm = parseInt(document.getElementById('remainingTerm').value) || 0;
+                const newRate = parseFloat(document.getElementById('newRefinanceRate').value) || 0;
+                const closingCosts = parseFloat(document.getElementById('closingCosts').value) || 0;
+                
+                if (currentBalance <= 0 || currentRate <= 0 || remainingTerm <= 0 || newRate <= 0) {
+                    utils.showNotification('Please enter valid refinance details', 'error');
+                    return;
+                }
+                
+                const results = this.refinanceCalculator.calculateSavings(
+                    currentBalance,
+                    currentRate,
+                    remainingTerm,
+                    newRate,
+                    closingCosts
+                );
+                
+                this.refinanceCalculator.updateDisplay(results);
+                utils.showNotification('Refinance analysis completed!', 'success');
+            }
+            
+            exportHistory() {
+                const csvContent = this.historyManager.exportToCSV();
+                
+                if (!csvContent) {
+                    utils.showNotification('No history to export', 'warning');
+                    return;
+                }
+                
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'mortgage_history.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                utils.showNotification('History exported successfully!', 'success');
+            }
+            
+            clearHistory() {
+                if (confirm('Are you sure you want to clear all history? This cannot be undone.')) {
+                    this.historyManager.clearAll();
+                    this.historyManager.updateDisplay();
+                    utils.showNotification('All history cleared!', 'warning');
+                }
+            }
+        }
+
+        // ===== Global Functions for History =====
+        window.loadHistoryCalculation = function(id) {
+            const calculation = app.historyManager.loadCalculation(id);
+            if (calculation) {
+                // Populate form with saved calculation
+                elements.homePrice.value = calculation.homePrice;
+                elements.downPayment.value = calculation.downPayment;
+                elements.loanTerm.value = calculation.loanTerm;
+                elements.interestRate.value = calculation.interestRate;
+                elements.propertyTax.value = calculation.propertyTax;
+                elements.homeInsurance.value = calculation.homeInsurance;
+                elements.pmi.value = calculation.pmi;
+                elements.hoa.value = calculation.hoa;
+                elements.otherCosts.value = calculation.otherCosts;
+                
+                app.updateRangeValue('homePrice');
+                app.updateRangeValue('downPayment');
+                app.updateRangeValue('interestRate');
+                
+                app.performCalculation();
+                app.switchTab('amortization');
+                
+                utils.showNotification('Calculation loaded!', 'success');
+            }
+        };
+        
+        window.deleteHistoryCalculation = function(id) {
+            if (confirm('Delete this calculation?')) {
+                app.historyManager.deleteCalculation(id);
+                app.historyManager.updateDisplay();
+                utils.showNotification('Calculation deleted!', 'warning');
+            }
+        };
+
+        // ===== Initialize Application =====
+        let app;
+        document.addEventListener('DOMContentLoaded', () => {
+            app = new MortgageApp();
+        });
+
+        // ===== SEO Enhancements =====
+        // Add structured data for search engines
+        const structuredData = {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Ultimate Mortgage Calculator",
+            "description": "Professional mortgage calculator with amortization schedules, payment comparisons, history tracking, and financial analysis tools.",
+            "url": window.location.href,
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Any",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "author": {
+                "@type": "Organization",
+                "name": "Professional Mortgage Calculator"
+            }
+        };
+        
+        // Add structured data to page
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(structuredData);
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>
